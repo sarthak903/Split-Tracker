@@ -24,7 +24,7 @@ public class Main {
         // Search user
         System.out.println("\n===== Search User =====");
 
-        User foundUser = userService.findUserById(105);
+        User foundUser = userService.findUserById(103);
 
         if (foundUser != null) {
             System.out.println(foundUser);
