@@ -1,12 +1,13 @@
 package Service;
-
+import execption.DublicateUserExecption;
 import model.User;
 import java.util.ArrayList;
+
 
 public class UserService {
     private ArrayList<User> users = new ArrayList<>();
 
-    public void addUser(User user) {
+    public void addUser(User user) throws DublicateUserExecption{
 
 
         // Check whether user ID already exists
@@ -14,12 +15,11 @@ public class UserService {
 
 
             if (existingUser.getUserid() == user.getUserid()) {
-                System.out.println("Error: User ID already exists!");
-                return;
+                throw new DublicateUserExecption("User already exists !");
             }
             if (existingUser.getEmail().equalsIgnoreCase(user.getEmail())) {
-                System.out.println("Error: Email already registered!");
-                return;
+               throw new DublicateUserExecption(" Email already registered!");
+
             }
         }
 
