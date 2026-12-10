@@ -2,6 +2,8 @@
 import execption.DublicateUserExecption;
 import model.User;
 import Service.UserService;
+import model.Expence;
+import Service.ExpenceService;
 
 import java.util.zip.DataFormatException;
 
@@ -44,12 +46,22 @@ public class Main {
         // Search user
         System.out.println("\n===== Search User =====");
 
-        User foundUser = userService.findUserById(103);
+        User foundUser = userService.findUserById(101);
 
         if (foundUser != null) {
             System.out.println(foundUser);
         } else {
             System.out.println("User not found!");
         }
+        ExpenceService expenceService = new ExpenceService();
+
+        expenceService.addExpence(new Expence(00,"snack",4,user1));
+        expenceService.addExpence(new Expence(500,"Dinner",1,user3));
+        expenceService.addExpence(new Expence(300,"Movie",2,user4));
+
+        System.out.println("======All Expenses======");
+        expenceService.displayExpences();
+
+        System.out.println("Total Expenses :Rs " +expenceService.calculateTotalExpences());
     }
 }
