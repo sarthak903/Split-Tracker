@@ -55,9 +55,29 @@ public class Main {
         }
         ExpenceService expenceService = new ExpenceService();
 
-        expenceService.addExpence(new Expence(00,"snack",4,user1));
+      //  expenceService.addExpence(new Expence(00,"snack",4,user1));
         expenceService.addExpence(new Expence(500,"Dinner",1,user3));
         expenceService.addExpence(new Expence(300,"Movie",2,user4));
+        expenceService.addExpence(new Expence(500,"Dinner",1,user3));
+
+
+        System.out.println("/n======Search Expense=======");
+        Expence foundExpence = expenceService.findExpenseByID(99);
+
+
+        System.out.println("=========Update Expense==========");
+        expenceService.updateExpense(1,600);
+        expenceService.updateExpense(2,500);
+
+        System.out.println("==========Delete Expense=========== ");
+        expenceService.deleteExpense(1);
+
+        if (foundExpence != null) {
+            System.out.println("Description: " + foundExpence.getDescription());
+            System.out.println("Amount: " + foundExpence.getAmount());
+        } else {
+            System.out.println("Expense not found!");
+        }
 
         System.out.println("======All Expenses======");
         expenceService.displayExpences();
